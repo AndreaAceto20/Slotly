@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('description');
             $table->unsignedSmallInteger('duration_minutes');
             $table->unsignedInteger('price_cents');
-            $table->unsignedSmallInteger('deposit')->default(0);
+            $table->unsignedSmallInteger('deposit_cents')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
             $table->softDeletes();

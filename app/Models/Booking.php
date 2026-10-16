@@ -8,7 +8,7 @@ use App\Enums\BookingStatus;
 class Booking extends Model
 {
 
-    protected $fillable = [
+    protected $fillable = [ //areas fillable with forms
         'service_id',
         'professional_id',
         'client_id',
