@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 
-.table-hover:hover {
+.table-content:hover {
     background-color: #1A2538;
     transform: translateY(-8px);
     box-shadow:

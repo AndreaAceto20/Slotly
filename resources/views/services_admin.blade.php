@@ -12,21 +12,21 @@
                     <table class="w-full text-center border-collapse">
                         <thead>
                             <tr class="border-b-2 border-gray-300 dark:border-gray-600">
-                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600 table-hover">Name of services</th>
-                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600 table-hover">Business</th>
-                                <th class="pb-2 w-1/3 table-hover">Professional</th>
+                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600 table-content">Name of services</th>
+                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600 table-content">Business</th>
+                                <th class="pb-2 w-1/3 table-content">Professional</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($services as $service)
                                 <tr class="border-b border-gray-200 dark:border-gray-700">
-                                    <td class="py-2 border-r-2 border-gray-300 dark:border-gray-600 table-hover">
+                                    <td class="py-2 border-r-2 border-gray-300 dark:border-gray-600 table-content">
                                         {{ $service->name }}
                                     </td>
-                                    <td class="py-2 border-r-2 border-gray-300 dark:border-gray-600 table-hover">
+                                    <td class="py-2 border-r-2 border-gray-300 dark:border-gray-600 table-content">
                                         {{ $service->professional->business_name ?? '-' }}
                                     </td>
-                                    <td class="py-2 table-hover">
+                                    <td class="py-2 table-content">
                                         {{ $service->professional->name }}
                                     </td>
                                 </tr>
