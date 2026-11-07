@@ -52,6 +52,7 @@ class User extends Authenticatable
         ];
     }
 
+    // Role Checks
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
@@ -72,20 +73,26 @@ class User extends Authenticatable
     {
         return $this->hasMany(Service::class);
     }
+
     public function availabilities()
     {
         return $this->hasMany(Availability::class);
     }
+
     public function timeoffs()
     {
         return $this->hasMany(TimeOff::class);
     }
+
+    //relation for clients
     public function clientBookings()
     {
-        return $this->hasMany(Booking::class, 'client_id'); //relation for clients  
+        return $this->hasMany(Booking::class, 'client_id');
     }
+
+    //relation for professionals
     public function professionalBookings()
     {
-        return $this->hasMany(Booking::class, 'professional_id'); //relation for professionals
+        return $this->hasMany(Booking::class, 'professional_id');
     }
 }

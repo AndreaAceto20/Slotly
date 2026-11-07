@@ -21,5 +21,4 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/services', [ServiceController::class, 'index'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.index');
 Route::get('/admin/services', [Admin_ServiceController::class, 'index'])->middleware(['auth', 'verified', 'role:admin'])->name('admin_services.index');
-
 require __DIR__ . '/auth.php';
