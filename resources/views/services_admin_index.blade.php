@@ -12,22 +12,22 @@
                     <table class="w-full text-center border-collapse">
                         <thead>
                             <tr class="border-b-2 border-gray-300 dark:border-gray-600">
-                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600 table-content">Name of services</th>
-                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600 table-content">Business</th>
-                                <th class="pb-2 w-1/3 table-content">Professional</th>
+                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600">Name of services</th>
+                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600">Business</th>
+                                <th class="pb-2 w-1/3">Professional</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($services as $service)
-                                <tr class="border-b border-gray-200 dark:border-gray-700">
-                                    <td class="py-2 border-r-2 border-gray-300 dark:border-gray-600 table-content">
-                                        {{ $service->name }}
+                                <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <td class="border-r-2 border-gray-300 dark:border-gray-600">
+                                        <a href="/admin/services/{{ $service->id }}" class="block py-2">{{ $service->name }}</a>
                                     </td>
-                                    <td class="py-2 border-r-2 border-gray-300 dark:border-gray-600 table-content">
-                                        {{ $service->professional->business_name ?? '-' }}
+                                    <td class="border-r-2 border-gray-300 dark:border-gray-600">
+                                        <a href="/admin/services/{{ $service->id }}" class="block py-2">{{ $service->professional->business_name ?? '-' }}</a>
                                     </td>
-                                    <td class="py-2 table-content">
-                                        {{ $service->professional->name }}
+                                    <td class=>
+                                        <a href="/admin/services/{{ $service->id }}" class="block py-2">{{ $service->professional->name }}</a>
                                     </td>
                                 </tr>
                             @endforeach

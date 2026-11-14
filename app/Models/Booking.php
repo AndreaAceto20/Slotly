@@ -30,7 +30,7 @@ class Booking extends Model
             'status'           => BookingStatus::class
         ];
     }
-    protected $casts = ['starts_at' => 'datetime', 'ends_at' => 'datetime']; //to converto from string to datetime
+    protected $casts = ['starts_at' => 'datetime', 'ends_at' => 'datetime']; //to convert from string to datetime
 
     public function service()
     {

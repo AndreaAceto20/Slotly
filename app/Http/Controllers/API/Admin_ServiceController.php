@@ -14,7 +14,7 @@ class Admin_ServiceController extends Controller
     public function index()
     {
         $services = Service::all();
-        return view('services_admin', compact('services'));
+        return view('services_admin_index', compact('services'));
     }
 
     /**
@@ -36,9 +36,12 @@ class Admin_ServiceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Service $service)
     {
-        //
+        // @dd($service);
+        $service->load('professional');
+
+        return view('service_admin_show', compact('service'));
     }
 
     /**
