@@ -53,8 +53,8 @@
                     </table>
 
                     <div class="mt-6">
-                        <a href="{{ route('admin_services.index') }}"
-                           class="inline-block underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+                        <a href="{{ route('services.index') }}"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-400 text-gray-900 text-sm font-semibold shadow-sm hover:bg-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition duration-150 ease-in-out">
                             &larr; Back to services
                         </a>
                     </div>

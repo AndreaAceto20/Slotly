@@ -1,19 +1,38 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Index') }}
-        </h2>
+        <h1 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            {{ __("You're in the services page") }}
+        </h1>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
-                    <h1>Name of services:</h1>
-                    {{-- {{ __("You're in the services page") }} --}}
-                    @foreach ($services as $service )
-                        <h4>{{ $service->name }}</h4>
-                    @endforeach
+                    <table class="w-full text-center border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-gray-300 dark:border-gray-600">
+                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600">Name of services</th>
+                                <th class="pb-2 w-1/3 border-r-2 border-gray-300 dark:border-gray-600">Business</th>
+                                <th class="pb-2 w-1/3">Professional</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($services as $service)
+                                <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <td class="border-r-2 border-gray-300 dark:border-gray-600">
+                                        <a href="/services/{{ $service->id }}" class="block py-2">{{ $service->name }}</a>
+                                    </td>
+                                    <td class="border-r-2 border-gray-300 dark:border-gray-600">
+                                        <a href="/services/{{ $service->id }}" class="block py-2">{{ $service->professional->business_name ?? '-' }}</a>
+                                    </td>
+                                    <td class=>
+                                        <a href="/services/{{ $service->id }}" class="block py-2">{{ $service->professional->name }}</a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
