@@ -4,11 +4,18 @@
             {{ __("You're in the services page for admins") }}
         </h1>
     </x-slot>
+    <x-flash-status />
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
+                    <div class="mb-4 flex justify-center">
+                        <a href="{{ route('admin_services.create') }}"
+                        class="inline-flex items-center px-4 py-2 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-gray-900 text-sm font-semibold shadow-sm transition duration-150 ease-in-out">
+                            + New service
+                        </a>
+                    </div>
                     <table class="w-full text-center border-collapse">
                         <thead>
                             <tr class="border-b-2 border-gray-300 dark:border-gray-600">

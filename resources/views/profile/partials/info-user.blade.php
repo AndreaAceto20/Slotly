@@ -14,7 +14,7 @@
     </p>
 
     {{-- Content --}}
-    <div class="block font-medium text-sm text-gray-700 dark:text-gray-300 pt-2">Nam:</div>
+    <div class="block font-medium text-sm text-gray-700 dark:text-gray-300 pt-2">Name:</div>
     <div class="mt-1">
         <span class="inline-block px-3 py-2 rounded-md shadow-sm border border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
         {{ $user->name }}

@@ -21,8 +21,8 @@
                     @php
                         $isAdmin = auth()->user()?->isAdmin() ?? false;
                         $adminActive = request()->routeIs('admin_*');
-                        $pageActive = request()->routeIs('admin_*');
                     @endphp
+                    {{-- Admin dorpdown --}}
                     <x-dropdown align="center" width="48">
                         <x-slot name="trigger">
                             <button class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium leading-5 bg-transparent focus:outline-none transition duration-150 ease-in-out
@@ -37,13 +37,21 @@
                                 </div>
                             </button>
                         </x-slot>
-
-                        <x-slot name="content">
-                            <x-dropdown-link :href="route('admin_services.index')" class="">
-                                {{ __('Services') }}
-                            </x-dropdown-link>
-                            
-                        </x-slot>
+                        <div class="{{ $isAdmin ? '' :'hidden' }}">    
+                            <x-slot name="content">
+                                <x-dropdown-link :href="route('admin_services.index')" class=" {{ $adminActive
+                                ? 'border-indigo-400 dark:border-indigo-600 text-gray-900 dark:text-gray-100'
+                                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-700' }}">
+                                    
+                                    {{ __('Manage Services') }}
+                                </x-dropdown-link>
+                                <x-dropdown-link :href="route('admin_professionals.index')" class=" {{ $adminActive
+                                ? 'border-indigo-400 dark:border-indigo-600 text-gray-900 dark:text-gray-100'
+                                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-700' }}">
+                                    {{ __('Manage Professionals') }}
+                                </x-dropdown-link>
+                            </x-slot>
+                        <div class="{{ $isAdmin ? '' :'hidden' }}">
                     </x-dropdown>
                 </div>
             </div>
@@ -52,7 +60,7 @@
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-end px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -70,15 +78,9 @@
                         </x-dropdown-link>
 
                         <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
+                        <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-logout')" class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
+                            {{ __('Log Out') }}
+                        </button>
                     </x-slot>
                 </x-dropdown>
             </div>
@@ -116,16 +118,35 @@
                 </x-responsive-nav-link>
 
                 <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
+               <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-logout')" class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
+                    {{ __('Log Out') }}
+                </button>
             </div>
         </div>
     </div>
 </nav>
+
+
+<x-modal name="confirm-logout" focusable>
+    <form method="POST" action="{{ route('logout') }}" class="p-6">
+        @csrf
+
+        <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+            {{ __('Log out?') }}
+        </h2>
+
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            {{ __('Are you sure you want to log out of your account?') }}
+        </p>
+
+        <div class="mt-6 flex justify-end gap-3">
+            <x-secondary-button type="button" x-on:click="$dispatch('close')">
+                {{ __('Cancel') }}
+            </x-secondary-button>
+
+            <x-danger-button>
+                {{ __('Log Out') }}
+            </x-danger-button>
+        </div>
+    </form>
+</x-modal>

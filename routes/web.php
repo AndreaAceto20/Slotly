@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\Admin_ProfessionalController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\API\ServiceController;
 use App\Http\Controllers\API\Admin_ServiceController;
@@ -24,9 +25,24 @@ Route::get('/services/{service}', [ServiceController::class, 'show'])->middlewar
 
 
 
+// Admin Routes
+Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
+    // Services Routes
+    Route::get('/admin/services', [Admin_ServiceController::class, 'index'])
+        ->name('admin_services.index');
+    Route::get('/admin/services/create', [Admin_ServiceController::class, 'create'])->name('admin_services.create');
+    Route::post('/admin/services', [Admin_ServiceController::class, 'store'])->name('admin_services.store');
+    Route::get('/admin/services/{service}', [Admin_ServiceController::class, 'show'])
+        ->name('admin_services.show');
 
-Route::get('/admin/services', [Admin_ServiceController::class, 'index'])->middleware(['auth', 'verified', 'role:admin'])->name('admin_services.index');
+
+    // Professionals Routes
+    Route::get('/admin/professionals', [Admin_ProfessionalController::class, 'index'])
+        ->name('admin_professionals.index');
+    Route::get('/admin/professionals/{professional}', [Admin_ProfessionalController::class, 'show'])
+        ->name('admin_professionals.show');
+    Route::delete('/admin/services/{service}', [Admin_ServiceController::class, 'destroy'])
+        ->name('admin_services.destroy');
+});
+
 require __DIR__ . '/auth.php';
-Route::get('/admin/services/{service}', [Admin_ServiceController::class, 'show'])
-    ->middleware(['auth', 'verified', 'role:admin'])
-    ->name('service_admin.show');
