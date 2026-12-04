@@ -30,19 +30,27 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
     // Services Routes
     Route::get('/admin/services', [Admin_ServiceController::class, 'index'])
         ->name('admin_services.index');
-    Route::get('/admin/services/create', [Admin_ServiceController::class, 'create'])->name('admin_services.create');
-    Route::post('/admin/services', [Admin_ServiceController::class, 'store'])->name('admin_services.store');
+    Route::post('/admin/services', [Admin_ServiceController::class, 'store'])
+        ->name('admin_services.store');
+    Route::get('/admin/services/create', [Admin_ServiceController::class, 'create'])
+        ->name('admin_services.create');
     Route::get('/admin/services/{service}', [Admin_ServiceController::class, 'show'])
         ->name('admin_services.show');
+    Route::delete('/admin/services/{service}', [Admin_ServiceController::class, 'destroy'])
+        ->name('admin_services.destroy');
 
 
     // Professionals Routes
     Route::get('/admin/professionals', [Admin_ProfessionalController::class, 'index'])
         ->name('admin_professionals.index');
-    Route::get('/admin/professionals/{professional}', [Admin_ProfessionalController::class, 'show'])
+    Route::post('/admin/professionals', [Admin_ProfessionalController::class, 'store'])
+        ->name('admin_professionals.store');
+    Route::get('/admin/professionals/create', [Admin_ProfessionalController::class, 'create'])
+        ->name('admin_professionals.create');
+    Route::get('/professionals/{professional:slug}', [Admin_ProfessionalController::class, 'show'])
         ->name('admin_professionals.show');
-    Route::delete('/admin/services/{service}', [Admin_ServiceController::class, 'destroy'])
-        ->name('admin_services.destroy');
+    Route::delete('admin/professionals/{professional:slug}', [Admin_ProfessionalController::class, 'destroy'])
+        ->name('admin_professionals.destroy');
 });
 
 require __DIR__ . '/auth.php';

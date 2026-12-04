@@ -27,14 +27,14 @@
                         </div>
 
                         <div>
-                            <x-input-label for="name" value="Name" />
+                            <x-input-label for="name" value="Name*" />
                             <x-text-input id="name" name="name" type="text" class="mt-1 block w-full"
                                 :value="old('name')" required />
                             <x-input-error class="mt-2" :messages="$errors->get('name')" />
                         </div>
 
                         <div>
-                            <x-input-label for="description" value="Description" />
+                            <x-input-label for="description" value="Description*" />
                             <textarea id="description" name="description" rows="4" required
                                 class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">{{ old('description') }}</textarea>
                             <x-input-error class="mt-2" :messages="$errors->get('description')" />
@@ -42,21 +42,21 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <x-input-label for="duration_minutes" value="Duration (min)" />
+                                <x-input-label for="duration_minutes" value="Duration (min)*" />
                                 <x-text-input id="duration_minutes" name="duration_minutes" type="number" min="5" step="5"
                                     class="mt-1 block w-full" :value="old('duration_minutes', 30)" required />
                                 <x-input-error class="mt-2" :messages="$errors->get('duration_minutes')" />
                             </div>
 
                             <div>
-                                <x-input-label for="price" value="Price (€)" />
+                                <x-input-label for="price" value="Price (€)*" />
                                 <x-text-input id="price" name="price" type="number" min="0" step="0.01"
                                     class="mt-1 block w-full" :value="old('price')" required />
                                 <x-input-error class="mt-2" :messages="$errors->get('price')" />
                             </div>
 
                             <div>
-                                <x-input-label for="deposit" value="Deposit Needed(€)" />
+                                <x-input-label for="deposit" value="Deposit Needed(€)*" />
                                 <x-text-input id="deposit" name="deposit" type="number" min="0" step="0.01"
                                     class="mt-1 block w-full" :value="old('deposit', 0)" required />
                                 <x-input-error class="mt-2" :messages="$errors->get('deposit')" />
@@ -64,7 +64,7 @@
                         </div>
 
                         <div>
-                            <input type="hidden" name="is_active" value="0">
+                            <input type="hidden" name="Bookable*" value="0">
                             <label for="is_active" class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                                 <input id="is_active" name="is_active" type="checkbox" value="1"
                                     @checked(old('is_active', true))

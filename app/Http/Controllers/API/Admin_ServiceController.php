@@ -78,12 +78,7 @@ class Admin_ServiceController extends Controller
         return view('service_admin_edit', compact('service', 'professionals'));
     }
 
-    /**<button type="button"
-                            x-data=""
-                            x-on:click.prevent="$dispatch('open-modal', 'confirm-logout')"
-                            class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
-                            {{ __('Log Out') }}
-                        </button>
+    /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, Service $service)
