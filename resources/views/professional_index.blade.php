@@ -10,10 +10,6 @@
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <div class="mb-4 flex justify-center">
-                        <a href="{{ route('admin_professionals.create') }}"
-                        class="inline-flex items-center px-4 py-2 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-gray-900 text-sm font-semibold shadow-sm transition duration-150 ease-in-out">
-                            + New professional
-                        </a>
                     </div>
                     <table class="w-full text-center border-collapse">
                         <thead>
