@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('services.index')" :active="request()->routeIs('services.index')">
                         {{ __('Services') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('professionals.index')" :active="request()->routeIs('professionals.index')">
+                        {{ __('Professionals') }}
+                    </x-nav-link>
                     @php
                         $isAdmin = auth()->user()?->isAdmin() ?? false;
                         $adminActive = request()->routeIs('admin_*');

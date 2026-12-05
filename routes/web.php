@@ -5,6 +5,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\API\ServiceController;
 use App\Http\Controllers\API\Admin_ServiceController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\API\ProfessionalController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,6 +24,8 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/services', [ServiceController::class, 'index'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.index');
 Route::get('/services/{service}', [ServiceController::class, 'show'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.show');
+Route::get('/professionals', [ProfessionalController::class, 'index'])->middleware(['auth', 'verified', 'role:admin, professional, client'])->name('professionals.index');
+Route::get('/professionals/{professional:slug}', [ProfessionalController::class, 'show'])->middleware(['auth', 'verified', 'role:admin, professional, client'])->name('professionals.show');
 
 
 
@@ -47,7 +51,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
         ->name('admin_professionals.store');
     Route::get('/admin/professionals/create', [Admin_ProfessionalController::class, 'create'])
         ->name('admin_professionals.create');
-    Route::get('/professionals/{professional:slug}', [Admin_ProfessionalController::class, 'show'])
+    Route::get('admin/professionals/{professional:slug}', [Admin_ProfessionalController::class, 'show'])
         ->name('admin_professionals.show');
     Route::delete('admin/professionals/{professional:slug}', [Admin_ProfessionalController::class, 'destroy'])
         ->name('admin_professionals.destroy');

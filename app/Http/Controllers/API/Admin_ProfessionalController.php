@@ -79,4 +79,14 @@ class Admin_ProfessionalController extends Controller
 
         return $slug;
     }
+
+    public function edit(string $id)
+    {
+        //
+    }
+
+    public function update(Request $request, string $id)
+    {
+        //
+    }
 }
