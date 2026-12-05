@@ -21,13 +21,13 @@
                             @foreach ($services as $service)
                                 <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <td class="border-r-2 border-gray-300 dark:border-gray-600">
-                                        <a href="/services/{{ $service->id }}" class="block py-2">{{ $service->name }}</a>
+                                        <a href="/services/{{ $service->slug }}" class="block py-2">{{ $service->name }}</a>
                                     </td>
                                     <td class="border-r-2 border-gray-300 dark:border-gray-600">
-                                        <a href="/services/{{ $service->id }}" class="block py-2">{{ $service->professional->business_name ?? '-' }}</a>
+                                        <a href="/services/{{ $service->slug }}" class="block py-2">{{ $service->professional->business_name ?? '-' }}</a>
                                     </td>
                                     <td class=>
-                                        <a href="/services/{{ $service->id }}" class="block py-2">{{ $service->professional->name }}</a>
+                                        <a href="/services/{{ $service->slug }}" class="block py-2">{{ $service->professional->name }}</a>
                                     </td>
                                 </tr>
                             @endforeach

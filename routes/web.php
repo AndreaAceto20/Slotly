@@ -23,7 +23,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/services', [ServiceController::class, 'index'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.index');
-Route::get('/services/{service}', [ServiceController::class, 'show'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.show');
+Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.show');
 Route::get('/professionals', [ProfessionalController::class, 'index'])->middleware(['auth', 'verified', 'role:admin, professional, client'])->name('professionals.index');
 Route::get('/professionals/{professional:slug}', [ProfessionalController::class, 'show'])->middleware(['auth', 'verified', 'role:admin, professional, client'])->name('professionals.show');
 
@@ -38,7 +38,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
         ->name('admin_services.store');
     Route::get('/admin/services/create', [Admin_ServiceController::class, 'create'])
         ->name('admin_services.create');
-    Route::get('/admin/services/{service}', [Admin_ServiceController::class, 'show'])
+    Route::get('/admin/services/{service:slug}', [Admin_ServiceController::class, 'show'])
         ->name('admin_services.show');
     Route::delete('/admin/services/{service}', [Admin_ServiceController::class, 'destroy'])
         ->name('admin_services.destroy');
