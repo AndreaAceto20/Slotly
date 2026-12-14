@@ -22,10 +22,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/services', [ServiceController::class, 'index'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.index');
-Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->middleware(['auth', 'verified', 'role:admin,professional,client'])->name('services.show');
-Route::get('/professionals', [ProfessionalController::class, 'index'])->middleware(['auth', 'verified', 'role:admin, professional, client'])->name('professionals.index');
-Route::get('/professionals/{professional:slug}', [ProfessionalController::class, 'show'])->middleware(['auth', 'verified', 'role:admin, professional, client'])->name('professionals.show');
+Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->name('services.show');
+Route::get('/professionals', [ProfessionalController::class, 'index'])->name('professionals.index');
+Route::get('/professionals/{professional:slug}', [ProfessionalController::class, 'show'])->name('professionals.show');
 
 
 

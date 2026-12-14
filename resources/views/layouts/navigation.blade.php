@@ -12,9 +12,6 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex sm:items-center">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
                     <x-nav-link :href="route('services.index')" :active="request()->routeIs('services.index')">
                         {{ __('Services') }}
                     </x-nav-link>
@@ -40,21 +37,22 @@
                                 </div>
                             </button>
                         </x-slot>
+                        {{-- Admin DropDown content --}}
                         <div class="{{ $isAdmin ? '' :'hidden' }}">    
                             <x-slot name="content">
                                 <x-dropdown-link :href="route('admin_services.index')" class=" {{ $adminActive
                                 ? 'border-indigo-400 dark:border-indigo-600 text-gray-900 dark:text-gray-100'
                                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-700' }}">
-                                    
                                     {{ __('Manage Services') }}
                                 </x-dropdown-link>
+
                                 <x-dropdown-link :href="route('admin_professionals.index')" class=" {{ $adminActive
                                 ? 'border-indigo-400 dark:border-indigo-600 text-gray-900 dark:text-gray-100'
                                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-700' }}">
                                     {{ __('Manage Professionals') }}
                                 </x-dropdown-link>
                             </x-slot>
-                        <div class="{{ $isAdmin ? '' :'hidden' }}">
+                        </div>
                     </x-dropdown>
                 </div>
             </div>
@@ -64,7 +62,7 @@
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-end px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                            <div>{{ Auth::user() ? Auth::user()->name : "Guest" }}</div>
 
                             <div class="ms-1">
                                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -76,14 +74,19 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
+                        @auth
+                            <x-dropdown-link :href="route('profile.edit')">
+                                {{ __('Profile') }}
+                            </x-dropdown-link>
 
-                        <!-- Authentication -->
-                        <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-logout')" class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
-                            {{ __('Log Out') }}
-                        </button>
+                            <button type="button" x-data=""
+                                class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition duration-150 ease-in-out">
+                                {{ __('Log Out') }}
+                            </button>
+                        @else
+                            <x-dropdown-link :href="route('login')">{{ __('Log in') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('register')">{{ __('Register') }}</x-dropdown-link>
+                        @endauth
                     </x-slot>
                 </x-dropdown>
             </div>
@@ -111,18 +114,18 @@
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
             <div class="px-4">
-                <div class="font-medium text-base text-gray-800 dark:text-gray-200">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                <div class="font-medium text-base text-gray-800 dark:text-gray-200">{{ Auth::user() ?  Auth::user()->name : '' }}</div>
+                <div class="font-medium text-sm text-gray-500">{{ Auth::user() ? Auth::user()->email : ""  }}</div>
             </div>
 
             <div class="mt-3 space-y-1">
                 <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
+                    {{__('Profile')}}
                 </x-responsive-nav-link>
 
                 <!-- Authentication -->
                <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-logout')" class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-800 transition duration-150 ease-in-out">
-                    {{ __('Log Out') }}
+                    {{ __('Log Out')}}
                 </button>
             </div>
         </div>

@@ -71,7 +71,8 @@
             </h2>
 
             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                {{ __('"' . $professional->name . '" will no longer be available for new bookings. Existing bookings are kept.') }}
+                "<span class="text-gray-900 dark:text-gray-100 font-bold">{{ $professional->name }}</span>"
+                will no longer be available for new bookings. Existing bookings are kept.
             </p>
 
             <div class="mt-6 flex justify-end gap-3">
